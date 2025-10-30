@@ -1,0 +1,10 @@
+hover
+opacity
+box shadow
+border radius
+text shadow
+class
+id
+internal
+external css
+image

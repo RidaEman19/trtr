@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* nav corner */
+
+      nav {
+    background-color: #29281f;
+    overflow: hidden;
+    height: 60px;
+    padding: 9px;
+    align-items: center;
+}
+
+
+.HG {
+    float: left;
+    color: white;
+    font-weight: bold;
+    padding: 14px 20px;
+    font-size: 20px;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+}
+.HG:hover {
+    color: rgba(238, 216, 16, 0.863);
+}
+
+.HG::after {
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    width: 0%;
+    height: 2px;
+    background-color: rgba(238, 216, 16, 0.863);
+    transition: width 0.3s ease;
+}
+
+.HG:hover::after {
+    width: 60%;
+}
+
+.navbutton {
+    float: right;
+    color: rgb(34, 22, 22);
+    background-color: rgba(238, 216, 16, 0.863);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-top: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.navbutton:hover {
+    background-color: #f7dd1f;
+    color: white;
+}
+/* nav corner */
+    </style>
+</head>
+<body>
+       <!-- navr corner -->
+       <nav>
+
+   
+        <h3 style="float: left; color: rgb(253, 240, 97); padding-top:11px ;">Logo</h3>
+ 
+ 
+    
+             <a href="home.html" class="HG">home</a>
+             <a href="about.html" class="HG">about</a>
+             <a href="contact.html" class="HG">contact</a>
+             <a href="login.html" class="HG"><i class="fa fa-user"></i> login</a>
+             
+ 
+             <button class="navbutton">Subscription</button>
+ 
+      
+     </nav>
+     <!-- navr corner -->
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table{
+            width:80%;
+        }
+        th ,td{
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    by name<input type="text" id="search" onkeyup="kuchnaya()" >
+    by category<input type="text" id="search" onkeyup="kuchnaya()" >
+
+    <table id="mytable">
+        <tr id="header">
+            <th>Name</th>
+            <th>Age</th>
+            <th>Class</th>
+        </tr>
+        <tr>
+            <td>Rida</td>
+            <td>16</td>
+            <td>2109d</td>
+        </tr>
+    
+        <tr>
+            <td>Sufiyan</td>
+            <td>01</td>
+            <td>2109d</td>
+        </tr>
+        <tr>
+            <td>Hussain</td>
+            <td>18</td>
+            <td>gfg</td>
+        </tr>
+        <tr>
+            <td>Anas</td>
+            <td>25</td>
+            <td>2109d</td>
+        </tr>
+        <tr>
+            <td>Insiyah</td>
+            <td>18</td>
+            <td>2109d</td>
+        </tr>
+        <tr>
+            <td>Safa</td>
+            <td>-1</td>
+            <td>2109d</td>
+        </tr>
+        <tr>
+            <td>Musfira</td>
+            <td>18</td>
+            <td>2109d</td>
+        </tr>
+    </table>
+
+    <script>
+        function kuchnaya(){
+
+
+            let info = document.getElementById("search").value.toUpperCase();
+
+           
+            let mytable = document.getElementById("mytable");
+
+            let tr =  mytable.getElementsByTagName("tr");
+
+            for(var i=0 ; i<tr.length ; i++)
+            {
+                let 
+                td = tr[i].getElementsByTagName("td")[0];
+                if(td)
+                {
+                    let textvalue = td.textContent || td.innerHTML;
+
+                    
+
+                    if(textvalue.toUpperCase().indexOf(info) >  -1)
+                    {
+
+                        tr[i].style.display="";
+                    }
+                    else{
+                        tr[i].style.display="none";
+                    }
+
+                }
+
+
+            }
+
+        }
+
+
+    </script>
+</body>
+</html>

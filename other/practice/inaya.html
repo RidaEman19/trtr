@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            text-decoration: none;
+        }
+        body{
+           background-color: rgb(70, 27, 27); 
+          
+
+        }
+        .main_box{
+            height: 600px;
+           display: flex;
+           justify-content: center;
+        align-items: center;                    /* vertically center  */
+          
+        }
+        .userform{
+            border: 2px solid rgb(252, 252, 81);
+            padding: 20px;
+            width: 400px;
+            border-radius: 20px 20px 0px 0px;
+            box-shadow: 0px 4px 8px rgb(245, 245, 130);
+        }
+        .userinput{
+            width: 100%;
+            margin: 5px;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: transparent;
+            border: 2px solid rgb(245, 245, 130);
+            border-radius: 10px;
+            color: rgb(241, 241, 187);
+        }
+        .userinput:focus{
+            outline: none;
+            border: 2px solid rgb(236, 233, 45);
+            box-shadow: 0px 3px 4px rgb(197, 197, 99);
+        }
+        .userinput::placeholder{
+            color: yellow;
+            opacity: 0.8;
+        }
+        .btnmy{
+            background-color: rgb(252, 252, 81);
+            color: black;
+            padding: 9px 11px;
+            width: 100%;
+            border-radius: 20px;
+            font-weight: bolder;
+            margin-top: 6px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        .btnmy:hover{
+            border: 2px solid rgb(250, 250, 93);
+            background-color: transparent;
+            color: rgb(252, 252, 81);
+        }
+        #para{
+
+            color: yellow;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+       
+        }
+        .formlogin{
+            color: yellow;
+            font-size: 30px;
+            text-align: center;
+
+        }
+     
+
+    </style>
+</head>
+<body>
+    
+
+    <div class="main_box">
+        <div class="userform">
+            <form >
+                <h3 class="formlogin">Login</h3>
+                <input type="email" class="userinput" placeholder="Enter your email">
+                <input type="password" class="userinput" placeholder="Enter your password">
+                <button class="btnmy">login</button>
+                <a href="#" id="para">don't have an account</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+    <STYle>
+        /* Product corner */
+  /* 
+.product-container {
+    display: flex;
+    margin: 20px;
+  }
+  
+ 
+  .sidebar {
+    width: 20%;
+    background-color: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+    border:2px solid #000;
+    box-shadow: 2px 4px 7px rgba(2, 1, 1, 0.1);
+  }
+  
+  .sidebar h3 {
+    margin-bottom: 15px;
+  }
+  
+  .sidebar ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .sidebar ul li {
+    padding: 8px 0;
+    cursor: pointer;
+    color: #333;
+  }
+  
+  .sidebar ul li:hover {
+    color: #c53e6b;
+  }
+  
+
+.product {
+    width: 80%;
+    padding-left: 20px;
+  }
+  
+  .sub-product {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+  
+ 
+  .items {
+    width: 25%; 
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+  }
+  
+  .items:hover {
+    transform: scale(1.03);
+  }
+  
+  .items img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  
+  .tag-new {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: red;
+    color: white;
+    padding: 3px 8px;
+    font-size: 12px;
+    border-radius: 5px;
+  }
+  
+  .icons {
+    margin-top: 10px;
+  }
+  
+  .icons i {
+    font-size: 18px;
+    margin: 0 10px;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  
+  .icons i.fa-cart-shopping:hover {
+    color: green;
+  }
+  
+  .icons i.fa-heart:hover {
+    color: red;
+  }
+  
+  p {
+    font-size: 14px;
+    margin-top: 10px;
+  }  */
+  
+/* Product corner */
+
+.product-container{
+
+    display:flex;
+    margin:20px;
+}
+
+.sidebar{
+  box-sizing: border-box;
+    width: 20%;
+    color: white;
+    background-color: rgb(109, 109, 109);
+    border-radius: 20px;
+   
+}
+
+.sidebar ul{
+  list-style: none;
+  word-spacing: 3px;
+
+}
+
+.sidebar h3{
+  color: aliceblue;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-weight: bold;
+  margin: 20px;
+}
+
+
+.product{
+    width: 80%;
+  
+}
+
+.sub-product{
+    display: flex;
+    flex-wrap:wrap;
+}
+.items{
+    background-color: rgb(206, 206, 206);
+    width: 26%;
+    padding: 10px;
+    margin: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 5px 6px rgb(51, 49, 49);
+    transition: transform 0.3s ease;
+}
+
+.items:hover{
+    transform: scale(1.03);
+}
+
+.items img{
+    width: 100%;
+    border-radius: 10px 10px 0px 0px;
+
+}
+
+img:hover{
+    opacity:0.8;
+    z-index: 1;
+}
+
+
+
+.tag-new{
+    background-color: red;
+    color: white;
+    padding: 3px 12px;
+    position: absolute;
+    border-radius: 12px;
+    margin: 2px;
+    z-index: 2;
+}
+.tag-new:hover{
+
+    background-color: brown;
+
+}
+
+
+.fa-cart-shopping:hover{
+ color:green;
+}
+
+.fa-heart:hover{
+    color:red
+}
+
+
+    </STYle>
+</head>
+<body>
+    <div class="product-container">
+  
+        <!-- Sidebar -->
+        <div class="sidebar">
+          <h3>Filters</h3>
+          <ul>
+            <li>Category 1</li>
+            <li>Category 2</li>
+            <li>Price Range</li>
+            <li>Brand</li>
+          </ul>
+        </div>
+      
+        <!-- Products -->
+        <div class="product">
+          <div class="sub-product">          
+            <div class="items">
+              <span class="tag-new">New</span>
+              <img src="../images/item1.jpg" alt="Product Image" />
+              <p>Readable content of a page...</p>
+              <div class="icons">
+                <i class="fa fa-cart-shopping"></i>
+                <i class="fa-solid fa-heart"></i>
+              </div>
+            </div>
+      
+            <div class="items">
+              <span class="tag-new">New</span>
+              <img src="../images/item1.jpg" alt="Product Image" />
+              <p>Readable content of a page...</p>
+              <div class="icons">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <i class="fa-regular fa-heart"></i>
+              </div>
+            </div>
+            <div class="items">
+              <span class="tag-new">New</span>
+              <img src="../images/item1.jpg" alt="Product Image" />
+              <p>Readable content of a page...</p>
+              <div class="icons">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <i class="fa-regular fa-heart"></i>
+              </div>
+            </div>
+            <div class="items">
+              <span class="tag-new">New</span>
+              <img src="../images/item1.jpg" alt="Product Image" />
+              <p>Readable content of a page...</p>
+              <div class="icons">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <i class="fa-regular fa-heart"></i>
+              </div>
+            </div>
+            <div class="items">
+              <span class="tag-new">New</span>
+              <img src="../images/item1.jpg" alt="Product Image" />
+              <p>Readable content of a page...</p>
+              <div class="icons">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <i class="fa-regular fa-heart"></i>
+              </div>
+            </div>
+            <div class="items">
+              <span class="tag-new">New</span>
+              <img src="../images/item1.jpg" alt="Product Image" />
+              <p>Readable content of a page...</p>
+              <div class="icons">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <i class="fa-regular fa-heart"></i>
+              </div>
+            </div>
+      
+            
+          </div>
+        </div>
+      
+      </div>
+
+    
+</body>
+</html>

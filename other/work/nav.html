@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+    <style>
+        /* nav corner */
+
+        *{
+            box-sizing: border-box;
+            text-decoration: none;
+        }
+      nav {
+    background-color: rgb(53, 28, 28);
+    /* overflow: hidden; */
+    height: 60px;
+    padding: 10px;
+    border-radius: 20px;
+    
+}
+.HG {
+    float: left;
+    color: rgb(179, 76, 76);
+    font-weight: bold;
+    padding: 10px 20px;
+    font-size: 20px;
+
+    position: relative;
+    transition: color 2.5s ease;
+}
+.HG:hover {
+    color: rgba(238, 216, 16, 0.863);
+}
+
+.HG::after {
+    content: "";
+   position: absolute;
+   width: 30%;
+   height: 2px;
+   left: 20px;
+   bottom: 10px;
+   background-color: rgb(221, 221, 57);
+   transition: width 5s ease;
+}
+
+.HG:hover::after {
+    width: 60%;
+}
+
+.navbutton {
+    float: right;
+    color: rgb(34, 22, 22);
+    background-color: rgba(238, 216, 16, 0.863);
+    border-radius: 10px;
+    padding: 12px 15px;
+    
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.navbutton:hover {
+    background-color: #f7dd1f;
+    color: white;
+}
+
+
+/* nav corner */
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="" style="float: left;
+         text-decoration: none; 
+        color: yellow;
+        font-size: 25px; 
+        font-weight: bold;
+        padding: 10px 15px;">logo</a>
+             <a href="home.html" class="HG">home</a>
+             <a href="about.html" class="HG">about</a>
+             <a href="contact.html" class="HG">contact</a>
+             <a href="login.html" class="HG"><i class="fa fa-user"></i> login</a>
+             
+             <button class="navbutton">Subscription</button> 
+     </nav>
+</body>
+</html>

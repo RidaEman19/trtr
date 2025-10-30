@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    
+    >
+
+    <style>
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+
+#myfooter {
+  background-color: #1a1a1a;
+  color: #fff;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+
+.footer-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #00aced;
+}
+
+
+.component {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+
+.sub-component {
+
+  min-width: 30%;
+}
+
+.sub-component h2 {
+
+  margin-bottom: 15px;
+  color: #ffcc00;
+}
+
+.sub-component p,
+.sub-component li,
+.sub-component a {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+.link {
+  color: #00aced;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  color: #ffd700;
+}
+
+
+.ulist {
+  list-style: none;
+  padding: 0;
+}
+
+.ulist li {
+  margin-bottom: 10px;
+}
+
+
+.textjoin {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  resize: none;
+  border-radius: 5px;
+  border: none;
+}
+.textjoin:focus{
+    outline: none;
+}
+
+.submit-btn {
+  background-color: yellow;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: transparent;
+  border: 2px solid yellow;
+}
+
+.social-icons {
+  margin-top: 20px;
+}
+
+.social-icons a {
+  color: white;
+  margin-right: 15px;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #ffcc00;
+}
+
+.fa {
+  margin-right: 8px;
+}
+
+    </style>
+</head>
+<body>
+    <!-- footer corner -->
+<footer id="myfooter">
+    <h3 class="footer-title">AptechGdn</h3>
+  
+    <div class="component">
+      <div class="sub-component">
+        <h2><i class="fa fa-phone"></i> Contact Us</h2>
+        <p><i class="fa fa-envelope"></i> <strong>Email:</strong> azfamtech@aptechgdn.net</p>
+        <p><i class="fa fa-user"></i> <strong>Phone:</strong> +92 332-53464524</p>
+        <p><i class="fa fa-instagram"></i> <strong>Instagram:</strong> <a href="#" class="link">Visit Instagram</a></p>
+        <p><i class="fa fa-facebook"></i> <strong>Facebook:</strong> <a href="#" class="link">Visit Facebook</a></p>
+      </div>
+  
+
+      <div class="sub-component">
+        <h2><i class="fa fa-list"></i> Services</h2>
+        <ul class="ulist">
+          <li><a href="#" class="link">About Us</a></li>
+          <li><a href="#" class="link">Digital Payment</a></li>
+          <li><a href="#" class="link">Online Support</a></li>
+          <li><a href="#" class="link">Mobile App</a></li>
+        </ul>
+      </div>
+  
+
+      <div class="sub-component">
+        <h2><i class="fa fa-bell"></i> Subscribe</h2>
+        <textarea placeholder="Enter your email..." rows="6" class="textjoin"></textarea>
+        <button class="submit-btn">Submit</button>
+  
+        <div class="social-icons">
+          <a href="#"><i class="fa fa-instagram"></i></a>
+          <a href="#"><i class="fa fa-facebook"></i></a>
+          <a href="#"><i class="fa fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- footer corner -->
+</body>
+</html>

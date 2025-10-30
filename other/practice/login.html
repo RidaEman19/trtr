@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    *{
+        box-sizing: border-box;
+    }  
+    .mainbox{
+            margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+        }
+        .userform{
+            background-color: #1a1a1a; 
+    padding: 35px;
+    width: 350px;
+    border-radius: 15px;
+    box-shadow: 0 0px 10px rgba(255, 221, 0, 0.6); 
+    border: 2px solid #cabb62;
+    text-align: center;
+
+        }
+        .userh{
+    color: #cabb62;
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: bold;
+        }
+        .userinput{
+    width: 100%;
+    padding: 17px 9px;
+    margin-bottom: 20px;
+    background-color: #0d0d0d;
+    color: #cabb62;
+    border: 1px solid #cabb62;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .userinput:focus {
+    border-color: #cabb62;
+    box-shadow:  0 0 7px rgba(255, 221, 0, 0.6);
+    outline: none;
+  }
+  .userinput::placeholder {
+    color: #cabb62;
+    opacity: 0.9;
+  }
+  
+  
+  .userbutton{
+    width: 100%;
+    padding: 12px;
+    background-color: #cabb62;
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .userbutton:hover {
+    background-color: #cabb62;
+  }
+  
+  .linktag{
+    color: #cabb62;
+    text-decoration: none;
+    float:left;
+    padding-top: 10px;
+  } 
+    </style>
+</head>
+<body>
+    <body style="background-color: #050405;">
+
+        <!-- login Form -->
+    <div class="mainbox">
+          <div class="userform">
+            <h2 class="userh">Login</h2>
+            <form>
+              <input type="text" class="userinput"  placeholder="Username" required />
+              <input type="password" class="userinput" placeholder="Password" required />
+              <select name=""  class="userinput" id="">
+                <option disabled selected>Select </option>
+                <option value="Seller">Seller</option>
+                <option value="buyer">buyer</option>
+    
+              </select>
+              <button type="submit" class="userbutton">Login</button>
+              <a href="register.html" class="linktag">Don't have an account</a>
+            </form>
+          </div>
+    </div>
+</body>
+</html>

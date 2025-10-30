@@ -1,0 +1,100 @@
+<dl>
+  <dt>Coffee</dt>
+  <dd>- black hot drink</dd>
+  <dt>Milk</dt>
+  <dd>- white cold drink</dd>
+</dl>
+
+&#128507;	
+&#128508;	
+&#128509;	
+&#128510;	
+&#128511;	
+&#128512;	
+&#128513;	
+&#128514;	
+&#128515;	
+&#128516;	
+&#128517;
+
+video
+audio
+select box
+file
+button
+
+
+.my-button{
+    text-transform: uppercase;
+    color: black;
+    border: 2px solid red;
+    /* padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 9px;
+    padding-bottom: 9px; */
+    padding: 9px 20px;     /*first vertical , second horizontal */
+    background-color: rgb(250, 140, 140);
+    /* border-radius: 20px; */
+    border-radius: 20px 0px 20px 20px;    /* lt,rt,lb,rb */
+    cursor: pointer;
+
+}
+
+.my-button:hover{
+        /* border: 2px solid black; */
+    border-color: black;
+    background-color: brown;
+    color: white;
+    opacity: 0.8;
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <dl>  <!--description list-->
+        <dt>pen</dt><!--description term-->
+        <dd>it is my pen</dd> <!--description list-->
+        <dt>colour</dt>
+        <dd>colours</dd>
+
+
+ 
+<!-- 
+    </dl>
+    <h2>&#128507;</h2>	
+    <h2>&#128508;</h2>	
+    <h2>&#128509;</h2>	
+    <h2>&#128510;</h2>	
+    <h2>&#128511;</h2>	
+    <h2>&#128512;</h2>	
+    <h2>&#128513;</h2>	
+    <h2>&#128514;</h2>	
+    <h2>&#128515;</h2>	
+    <h2>&#128516;</h2>	
+    <h2>&#128517;</h2>
+     <h2>&#128515;</h2>
+
+     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.9024867479634!2d67.02166607442994!3d24.867179844990453!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e6b1566c46f%3A0x65318f4eb62c7aa8!2sAptech%20Computer%20Education%20Garden%20Center!5e0!3m2!1sen!2s!4v1758119302749!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+     
+
+    <video height="350px" width="50%" autoplay muted loop controls>
+        <source src="video1081697803.mp4" type="video/mp4">
+    </video>
+
+
+    <audio height="350px" width="50%" controls>
+        <source src="audio1081697803.m4a" type="audio/mp3">
+    </audio>
+    <br>
+ -->
+<button class="my-button">register</button>
+    
+</body>
+</html>

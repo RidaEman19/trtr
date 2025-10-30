@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Card System with Download</title>
+    <style>
+        /* CSS Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .products-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .product-card {
+            width: 300px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer; /* Indicates it's interactive */
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-details {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.25em;
+            color: #333;
+            margin: 5px 0 10px 0;
+            height: 3.2em; /* Ensure uniform height for names */
+            overflow: hidden;
+        }
+
+        .product-price {
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #007bff;
+            margin-right: 10px;
+        }
+
+        .add-to-cart {
+            background-color: #ff6f61;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .add-to-cart:hover {
+            background-color: #e65c50;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto; /* 15% from the top and centered */
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%; /* Could be more or less, depending on screen size */
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #modal-title {
+            color: #333;
+            margin-top: 0;
+        }
+
+        #download-btn {
+            background-color: #28a745; /* Green color for download */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        #download-btn:hover {
+            background-color: #1e7e34;
+        }
+
+        .modal-product-details p {
+            text-align: left;
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Our Top 3 Products</h1>
+
+    <div class="products-container" id="products-container">
+        </div>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">Item Added to Cart!</h2>
+            <p>You can now download the product details in a format easily readable by Microsoft Word.</p>
+            
+            <div class="modal-product-details">
+                </div>
+
+            <button id="download-btn">Download Product Detail (Word/Text)</button>
+        </div>
+    </div>
+
+    <script>
+      
+        const productsData = [
+            {
+                "id": 1,
+                "name": "Stylish Wireless Headphones",
+                "price": 79.99,
+                "description": "Experience crystal-clear sound with deep bass and a comfortable, over-ear fit. Features 20 hours of battery life and quick charging.",
+                "image_url": "pract.png"
+            },
+            {
+                "id": 2,
+                "name": "Compact Power Bank 10000mAh",
+                "price": 29.50,
+                "description": "Slim and lightweight power bank providing multiple full charges for your mobile devices. Fast charging enabled.",
+                "image_url": "pract.png"
+            },
+            {
+                "id": 3,
+                "name": "Smart Fitness Watch Pro",
+                "price": 129.00,
+                "description": "Track your health and fitness goals with 24/7 heart rate monitoring, GPS, and a week-long battery life.",
+                "image_url": "pract.png"
+            }
+        ];
+
+        // 2. Global variable to store the selected product for download
+        let selectedProduct = null;
+
+        // 3. Get DOM elements
+        const container = document.getElementById('products-container');
+        const modal = document.getElementById('product-modal');
+        const closeBtn = document.querySelector('.close-btn');
+        const downloadBtn = document.getElementById('download-btn');
+        const modalDetails = document.querySelector('.modal-product-details');
+
+        // 4. Function to Render Product Cards
+        function renderProducts() {
+            productsData.forEach(product => {
+                const cardHTML = `
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="${product.image_url}" alt="${product.name}">
+                        </div>
+                        <div class="product-details">
+                            <h3 class="product-name">${product.name}</h3>
+                            <div class="product-price">
+                                <span class="current-price">$${product.price.toFixed(2)}</span>
+                            </div>
+                            <button class="add-to-cart" data-product-id="${product.id}">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHTML);
+            });
+        }
+
+        // 5. Modal and Event Listeners
+        document.addEventListener('click', (event) => {
+            if (event.target.classList.contains('add-to-cart')) {
+                const productId = parseInt(event.target.getAttribute('data-product-id'));
+                
+                // Find the product data
+                selectedProduct = productsData.find(p => p.id === productId);
+
+                // Populate modal details
+                modalDetails.innerHTML = `
+                    <p><strong>Name:</strong> ${selectedProduct.name}</p>
+                    <p><strong>Price:</strong> $${selectedProduct.price.toFixed(2)}</p>
+                    <p><strong>Description:</strong> ${selectedProduct.description}</p>
+                `;
+                
+                // Show the modal
+                modal.style.display = 'block';
+            }
+        });
+
+        // Close modal when X is clicked
+        closeBtn.onclick = () => {
+            modal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = (event) => {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // 6. Download Functionality (The main goal)
+        downloadBtn.onclick = () => {
+            if (!selectedProduct) return;
+
+            // Prepare the text content for the "Word" document
+            const content = `
+Product Detail Download
+
+
+Product Name: ${selectedProduct.name}
+Product ID: SK${selectedProduct.id}00${selectedProduct.id}
+Price: $${selectedProduct.price.toFixed(2)}
+
+
+Description:
+${selectedProduct.description}
+
+Features:
+- Long-lasting Performance
+- Stylish Design
+- Great Value
+
+__________ End of Detail ________
+            `.trim();
+
+            // Create a Blob with the content (text/plain is easily read by Word)
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            
+            // Create a temporary link element
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            
+            // Set the filename with a .doc extension for MS Word compatibility
+            a.download = `${selectedProduct.name.replace(/\s/g, '_')}_Detail.doc`; 
+            
+            // Trigger the download
+            document.body.appendChild(a);
+            a.click();
+            
+            // Clean up
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // Optional: Close modal after download
+            modal.style.display = 'none';
+        }
+
+        // Initial setup
+        renderProducts();
+    </script>
+
+</body>
+</html>

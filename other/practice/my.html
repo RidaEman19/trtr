@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+    <style>
+            /* START BANNER */
+            *{
+                text-decoration: none;
+            }
+    .bg {
+      background-image: url('../images/img3.jpeg');  
+      background-size: cover;              
+      background-position: center;
+      width: 100%;                         
+      display: flex;                       
+      align-items: center;                
+      justify-content: center;           
+      color: white;                      
+      font-size: 2em;                    
+      text-align: center;                 
+      position: relative;                
+                
+    }
+
+    .bg::before {
+      content: "";                       
+      position: absolute;               
+      left: -100%;                       
+      width: 100%;                      
+      height: 100%;                           
+      background-color: rgba(255, 255, 167, 0.3); 
+      transition: left 0.4s ease;   
+      z-index: 0;                      
+    }
+
+
+    .bg:hover::before {
+      left: 0;                         
+    }
+
+
+    .bg span {
+      position: relative;               
+      z-index: 2;                 
+    }
+
+    span a{
+        color: white;
+    }
+
+ 
+  
+/* END BANNER */
+    </style>
+</head>
+<body>
+        <!-- Start banner -->
+  <div class="bg" style="height: 500px;">
+    <span>  Daraz
+      <br>
+      choose your product 
+      <br>
+     <a href="#">Home</a>
+    
+    </span>
+    </div>
+   <!-- end banner -->
+
+   <footer id="myfooter">
+    <h3 class="h3">AptechGdn</h3>
+  
+    <div class="component">
+        <!-- Contact Section -->
+        <div class="sub-component">
+            <h3><i class="fa fa-phone THIS"></i> Contact Us</h3>
+            <p class="myp"><i class="fa fa-envelope THIS"></i> <b>Email:</b> azfamtech@aptechgdn.net</p>
+            <p class="myp"><i class="fa fa-user THIS"></i> <b>Phone:</b> +92 332-53464524</p>
+            <p class="myp"><i class="fa fa-instagram THIS"></i> <b>Instagram:</b> <a href="#" class="BG1">Visit Instagram</a></p>
+            <p class="myp"><i class="fa fa-facebook THIS"></i> <b>Facebook:</b> <a href="#" class="BG1">Visit Facebook</a></p>
+        </div>
+  
+        <!-- Services Section -->
+        <div class="sub-component">
+            <h3><i class="fa fa-list THIS"></i> Services</h3>
+            <ul class="ulist">
+                <li class="myp"><a href="#" class="BG1">About Us</a></li>
+                <li class="myp"><a href="#" class="BG1">Digital Payment</a></li>
+                <li class="myp"><a href="#" class="BG1">Online Support</a></li>
+                <li class="myp"><a href="#" class="BG1">Mobile App</a></li>
+            </ul>
+        </div>
+  
+        <!-- Subscribe Section -->
+        <div class="sub-component">
+            <h3><i class="fa fa-bell aptech THIS"></i> Subscribe</h3>
+            <textarea placeholder="Enter your email..."  class="textjoin"></textarea>
+            <button class="unique">Submit</button>
+  
+            <div class="social-icons">
+                <a href="#"><i class="fa fa-instagram THIS"></i></a>
+                <a href="#"><i class="fa fa-facebook THIS"></i></a>
+                <a href="#"><i class="fa fa-twitter THIS"></i></a>
+            </div>
+        </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>
